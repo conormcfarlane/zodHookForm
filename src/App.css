@@ -1,0 +1,108 @@
+/* Font Family */
+/* karla-regular - latin */
+@font-face {
+  font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+  font-family: "Karla";
+  font-style: normal;
+  font-weight: 400;
+  src: url("assets/fonts/karla-v33-latin-regular.woff2") format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+}
+/* karla-800 - latin */
+@font-face {
+  font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+  font-family: "Karla";
+  font-style: normal;
+  font-weight: 800;
+  src: url("assets/fonts/karla-v33-latin-800.woff2") format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+}
+
+/* Colours */
+:root {
+  --clr-grey900-hsl: hsl(187, 24%, 22%);
+  --clr-grey500-hsl: hsl(186, 15%, 59%);
+  --clr-white: hsl(0, 0, 100%);
+  --clr-green900-hsl: hsl(169, 82%, 17%);
+  --clr-green600-hsl: hsl(169, 82%, 27%);
+  --clr-green200-hsl: hsl(149, 38%, 91%);
+  --clr-redError-hsl: hsl(0, 66%, 54%);
+
+
+  /* Font Size */
+  --fs-32: calc(32 / 16 * 1rem);
+  --fs-18: calc(18 / 16 * 1rem);
+  --fs-16: calc(16 / 16 * 1rem);
+}
+body {
+  font-family: "Karla", sans-serif;
+  color: var(--clr-grey900-hsl);
+}
+h1 {
+  font-size: var(--fs-32);
+  font-weight: bold;
+}
+label {
+  display: block;
+  color: var(--clr-grey900-hsl);
+}
+input[type="text"],
+input[type="email"],
+textarea {
+  width: 100%;
+}
+
+label[for="first-name"],
+label[for="last-name"],
+label[for="email"],
+label[for="message"],
+label[for="query-type"] {
+  margin-bottom: 0.5rem;
+}
+
+input,
+textarea,
+.radio-container {
+  border: 1px solid var(--clr-grey500-hsl);
+  border-radius: 8px;
+  padding-inline: 1.5rem;
+  padding-block: 0.6rem;
+  cursor: pointer;
+  outline: none;
+}
+
+.radio-container {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+input:focus,
+input:hover,
+input:active,
+textarea:focus,
+textarea:hover,
+textarea:active {
+  border: 1px solid var(--clr-green600-hsl);
+}
+.radio-container:has(input:checked) {
+  background-color: var(--clr-green200-hsl);
+  border-color: var(--clr-green600-hsl);
+}
+
+input[type="radio"] {
+  accent-color: var(--clr-green600-hsl);
+  outline: none;
+}
+input[type="checkbox"] {
+  accent-color: var(--clr-green600-hsl);
+  outline: none;
+}
+button[type="submit"] {
+  background-color: var(--clr-green600-hsl);
+}
+button[type="submit"]:hover {
+  background-color: var(--clr-green900-hsl);
+}
+.error-message {
+  color: var(--clr-redError-hsl);
+  font-size: var(--fs-16);
+  margin-top: 0.25rem;
+}
